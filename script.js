@@ -20,18 +20,17 @@ fetch("https://jsonplaceholder.typicode.com/posts")
 
 // Edit Function
 function editPost(id) {
-  const newTitle = prompt("Enter new title:");
-  if (!newTitle) return;
-
-  fetch(`https://jsonplaceholder.typicode.com/posts/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title: newTitle }),
-  })
-    .then((response) => response.json())
+    // Edited editPost function for testing
+    const newTitle = prompt("Enter new title:");
+    if (!newTitle) return;
+    fetch(`https://jsonplaceholder.typicode.com/posts/${id}`, {
+        method: "PUT",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: newTitle })
+    })
+    .then(response => response.json())
     .then(() => {
-      const titleEl = document.querySelector(`#post-${id} h3`);
-      if (titleEl) titleEl.innerText = newTitle;
+        document.querySelector(`#post-${id} h3`).innerText = newTitle;
     });
 }
 
